@@ -1,0 +1,29 @@
+:root{--bg:#F3F0EA;--panel:#ECE9E2;--ink:#1F1E1D;--dim:#5F5A52;--line:#D8D4CC;--accent:#B5562F;--accent-ink:#fff;--ok:#2A7349;--bad:#C62828}
+@media (prefers-color-scheme:dark){:root{--bg:#1F1E1D;--panel:#2A2826;--ink:#ECE9E2;--dim:#A9A59C;--line:#3A3733;--accent:#D98A6C;--accent-ink:#1F1E1D;--ok:#6FC093;--bad:#F08080}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro","Segoe UI",system-ui,sans-serif}
+header,main,footer{max-width:880px;margin:0 auto;padding:16px 24px}
+header{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+nav{display:flex;gap:24px}a{color:inherit}
+h1{font-size:39px;line-height:1.15;margin:32px 0 16px}h2{font-size:25px;margin:48px 0 8px}h3{font-size:16px;margin:16px 0 4px}
+p{max-width:68ch;margin:8px 0}
+.note{border-left:3px solid var(--accent);padding:4px 12px;color:var(--dim)}
+.small,footer{font-size:14px;color:var(--dim)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.num{text-align:right}code,td.mono,input{font-family:"JetBrains Mono","Cascadia Mono",Consolas,monospace;font-size:14px}
+form{display:grid;gap:12px;grid-template-columns:1fr 1fr;background:var(--panel);padding:16px;border-radius:10px}
+label{display:grid;gap:4px;font-size:14px;color:var(--dim)}label:nth-of-type(3){grid-column:1/-1}
+select,input,button{font:inherit;min-height:44px;border-radius:6px;border:1px solid var(--dim);background:var(--bg);color:var(--ink);padding:0 12px;max-width:100%}
+input{font-size:14px;width:100%}
+button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}
+#go{grid-column:1/-1;background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.attacks{display:flex;flex-wrap:wrap;gap:8px}
+ol{list-style:none;padding:0;margin:12px 0}li{margin:4px 0}
+#log li,#attacklog li{padding:4px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.ok::before{content:"PASS  ";color:var(--ok);font-weight:600;white-space:pre}
+.bad::before{content:"BLOCKED  ";color:var(--bad);font-weight:600;white-space:pre}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:24px}.compare>div{border-top:2px solid var(--line)}.compare>div+div{border-color:var(--accent)}
+#privacy li{padding:4px 0}
+footer{border-top:1px solid var(--line);margin-top:48px}
+@media (max-width:620px){form,.compare{grid-template-columns:1fr}h1{font-size:31px}header,main,footer{padding:16px}}

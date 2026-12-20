@@ -1,0 +1,34 @@
+{
+  "name": "holdfast",
+  "version": "1.0.0",
+  "description": "Prove you held a meme token without saying which wallet",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/bundle.mjs",
+    "test": "node --test test/holdfast.test.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "dependencies": {
+    "@ethereumjs/block": "^10.2.0",
+    "@ethereumjs/common": "^10.2.0",
+    "@ethereumjs/evm": "^10.2.0",
+    "@ethereumjs/util": "^10.2.0",
+    "@ethereumjs/vm": "^10.2.0",
+    "circom2": "^0.2.23",
+    "circomlib": "^2.0.5",
+    "circomlibjs": "^0.2.0",
+    "esbuild": "^0.28.2",
+    "ethers": "^6.18.0",
+    "ffjavascript": "^0.4.0",
+    "snarkjs": "^0.7.6",
+    "solc": "^0.8.28"
+  }
+}

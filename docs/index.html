@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holdfast · holder perks without naming your wallet</title>
+<meta name="description" content="Prove you held a meme token through random snapshots, then claim the perk from a wallet nobody can link to it.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23B5562F'/><path d='M9 7h4v7h6V7h4v18h-4v-7h-6v7H9z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong class="mark">Holdfast</strong>
+  <nav><a href="#demo">Demo</a><a href="#privacy">What leaks</a><a href="https://github.com/nguyenhuuthang1206-byte/holdfast/blob/main/docs/THREAT_MODEL.md">Threat model</a><a href="https://github.com/nguyenhuuthang1206-byte/holdfast">Source</a></nav>
+</header>
+<main>
+  <section class="lead">
+    <h1>Prove you held. Stay unnamed.</h1>
+    <p>Holder perks usually ask you to connect the wallet that holds the bag, which tells everyone how big it is and where the rest of your money goes. Holdfast lets that wallet stay silent. A fresh wallet claims the perk with a zero-knowledge proof that <em>some</em> registered holder kept the tier through random snapshots.</p>
+    <p class="note">Local simulation: synthetic holders, a test token and an in-browser EVM. No wallet, no network transactions, no real assets. The proof and the contract checks are real.</p>
+  </section>
+
+  <section id="demo">
+    <h2>1. The holders</h2>
+    <p>Each wallet registered a secret commitment. Eight snapshot blocks were then picked from a seed. Your tier is your <em>lowest</em> balance across them, so buying just before the deadline earns nothing.</p>
+    <div class="scroll"><table id="holders"><thead><tr><th>Holder</th><th>Wallet</th><th class="num">Balance now</th><th class="num">Lowest at snapshots</th><th>Tier</th></tr></thead><tbody></tbody></table></div>
+    <p class="small" id="snapinfo"></p>
+
+    <h2>2. Claim a perk</h2>
+    <form id="form">
+      <label>I am <select id="who"></select></label>
+      <label>Perk asks for <select id="tier">
+        <option value="1">Tier 1 · 100k or more</option>
+        <option value="2" selected>Tier 2 · 1M or more</option>
+        <option value="3">Tier 3 · 5M or more</option>
+      </select></label>
+      <label>Deliver to fresh wallet <input id="recipient" spellcheck="false" autocomplete="off"></label>
+      <button id="go" disabled>Preparing the chain…</button>
+    </form>
+    <ol id="log" aria-live="polite"></ol>
+
+    <h2>3. Try to cheat</h2>
+    <div class="attacks">
+      <button data-attack="redirect" disabled>Relayer redirects the perk</button>
+      <button data-attack="replay" disabled>Claim a second time</button>
+      <button data-attack="flash" disabled>Buy at the last minute</button>
+      <button data-attack="lie" disabled>Publisher posts a false root</button>
+    </div>
+    <ol id="attacklog" aria-live="polite"></ol>
+  </section>
+
+  <section id="privacy">
+    <h2>What a chain watcher learns</h2>
+    <div class="compare">
+      <div><h3>Usual holder gate</h3><p id="naive">The holding wallet signs in: balance, history and every linked address are now tied to the perk.</p></div>
+      <div><h3>Holdfast</h3><p id="ours">Claim something above to see the on-chain record.</p></div>
+    </div>
+    <h3>Still visible, stated plainly</h3>
+    <ul>
+      <li>Who registered, and every balance. The chain is public. What is hidden is <em>which</em> registration claimed.</li>
+      <li>The tier asked for. The crowd you hide in is only the holders at that tier or above, which is why the gate refuses crowds below five.</li>
+      <li>Timing and network data. Claiming seconds after registering, funding the fresh wallet from the old one, or reusing an IP can undo the privacy. Use a relayer and wait.</li>
+    </ul>
+  </section>
+</main>
+<footer>GPL-3.0. Hackathon prototype, not audited. The proving key comes from a single-machine development ceremony and must not protect real value.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
