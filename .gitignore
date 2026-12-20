@@ -2,3 +2,4 @@ node_modules/
 build/
 web/assets/
 *.mp4
+video/
