@@ -1,0 +1,246 @@
+{
+  "network": "BSC Testnet",
+  "chainId": 97,
+  "deployedBy": "0xFDD73BC2745C922dc0ae85D38E20c0c98616D8cE",
+  "window": {
+    "start": 149699471,
+    "end": 149700076,
+    "seedBlock": 149700078
+  },
+  "contracts": {
+    "DemoMeme": "0xC829888A1A752fd6Ae86f7740208844e784A936D",
+    "Groth16Verifier": "0x58C2639f392A13B89a5896c403ACfb77ECe79520",
+    "HoldfastGate": "0x8C3E5C224a373aCC220eebeCCA06434d8C8531Ab",
+    "HoldfastTradeModule": "0x2db9D407e58dECc20eE4f3a8368A17Fb00889913"
+  },
+  "openFourCoreUsedAsBinding": "0xd6DAC7815A3B007822E0829bcDB3f193041285Db",
+  "snapshot": {
+    "leaves": 8,
+    "setSize": [
+      8,
+      5,
+      1
+    ],
+    "root": "6125305320881797825704020432267791565774950563412268771074877851894949949761"
+  },
+  "claim": {
+    "recipient": "0x2b9f747946CA0D64e4953b9829115a587E36F5F9",
+    "admitted": true,
+    "holdingWalletAdmitted": false,
+    "replay": "NullifierSpent",
+    "nonHolderProof": "NOT_ELIGIBLE"
+  },
+  "moduleEvaluate": {
+    "stranger": {
+      "allowed": false,
+      "fees": [],
+      "err": "HoldersOnlyWindow"
+    },
+    "holder": {
+      "allowed": true,
+      "fees": [
+        40
+      ],
+      "err": null
+    },
+    "holdingWallet": {
+      "allowed": false,
+      "fees": [],
+      "err": "HoldersOnlyWindow"
+    },
+    "sell": {
+      "allowed": true,
+      "fees": [
+        100
+      ],
+      "err": null
+    }
+  },
+  "transactions": [
+    {
+      "label": "deploy DemoMeme",
+      "hash": "0xabafbb5c500e875d087b0f8d8fdba36abe7289778229cc7e8bd773139cd39ab8",
+      "block": 149699160
+    },
+    {
+      "label": "deploy Groth16Verifier",
+      "hash": "0x4c4316c62371df4c93721145b00c854f6a14ef7fc832098fbac1aa4176b3db45",
+      "block": 149699171
+    },
+    {
+      "label": "deploy HoldfastGate",
+      "hash": "0xff60478ecf1a92a914ebbf0c00ddaf9d4f9accf63981804a4ad304d9333d01d7",
+      "block": 149699182
+    },
+    {
+      "label": "fund mai",
+      "hash": "0xdd230e2d8b49bbb2af6d8f80589cb8ecd7f23c3ffa94d69ac4c101f24b7b4cec",
+      "block": 149699192
+    },
+    {
+      "label": "fund ben",
+      "hash": "0xeb31a15411200478bfd25d6c50cff9df79efb5553df0c772e64c26e779d992a0",
+      "block": 149699194
+    },
+    {
+      "label": "fund chi",
+      "hash": "0x869a77fec9f85f6e23618e073a9114da41f0699130293e81ae569414c5731c21",
+      "block": 149699205
+    },
+    {
+      "label": "fund dev",
+      "hash": "0x063b1d82ca4c82df4eb6711c51902d8dff64be59e3fa4476f531113c69c56537",
+      "block": 149699207
+    },
+    {
+      "label": "fund eli",
+      "hash": "0xbf73ecf00f3fda6d8fc9474e4def092b23bb2859a63f7d184fa45b797d52754a",
+      "block": 149699218
+    },
+    {
+      "label": "fund fay",
+      "hash": "0xcde48ca72cf6d0c2de7cb2f5e65776376380646eb2bf2d1a42d2d750d845c0d0",
+      "block": 149699221
+    },
+    {
+      "label": "fund gus",
+      "hash": "0x4947b5e7ea4a0d0753e1bd5e30aca781c4e56738c1e6d92794e0c3f1244859f4",
+      "block": 149699232
+    },
+    {
+      "label": "fund hana",
+      "hash": "0x7b53e6db5f474c30e67383d8a81bdca9b1975e41aaeab1fdfed1a94ac2da36b7",
+      "block": 149699243
+    },
+    {
+      "label": "fund ivan",
+      "hash": "0x055d7b5e6ac367020128cfe30c52c4fb5b8fc89509ed5f664dedcfc185f6f091",
+      "block": 149699246
+    },
+    {
+      "label": "fund flash",
+      "hash": "0xe9fefd6cc7e93215d3bcf514379f970c15f38a7e89b31873b552153bd4b4d9bb",
+      "block": 149699258
+    },
+    {
+      "label": "register mai",
+      "hash": "0x7da3d34074469e777504b6513b2b233a29f64b83b5cb5d65beeaefd29e928704",
+      "block": 149699269
+    },
+    {
+      "label": "register ben",
+      "hash": "0xcc2e8741aab21b8f4128003a275e7e552df47bc20c7c449a17d6ee9f93bdd7b3",
+      "block": 149699280
+    },
+    {
+      "label": "register chi",
+      "hash": "0x05e2c0718a26b7607e0ef307b913cc00c081175f6126c2c15cb0c73eb543f5d1",
+      "block": 149699291
+    },
+    {
+      "label": "register dev",
+      "hash": "0xb4603e2ec1bb6a6fc6697100c05b49cdf3b5acefc412ccb9fd7649d5ef7cd130",
+      "block": 149699304
+    },
+    {
+      "label": "register eli",
+      "hash": "0xd7128e247a47ad213d31b1da6c65745dba71cfe9129e369f20b9fabf58b4bd0a",
+      "block": 149699312
+    },
+    {
+      "label": "register fay",
+      "hash": "0xab59e78290126fe81900fded89ad0e4c81a4598282d2f335b29b77371aecd427",
+      "block": 149699323
+    },
+    {
+      "label": "register gus",
+      "hash": "0x5e08bb280c2c522435cade6d3a07754062fc9cc0b3fb8f53b6af482ad5737b19",
+      "block": 149699334
+    },
+    {
+      "label": "register hana",
+      "hash": "0xe1b436206599bdf114b294dfee440202fa793e2e796f2e7019c47048ca5b5db3",
+      "block": 149699344
+    },
+    {
+      "label": "register ivan",
+      "hash": "0x9081c7daf3930f92216a37d199000e351adc4485ed544a25f1bf09676ed7b053",
+      "block": 149699355
+    },
+    {
+      "label": "register flash",
+      "hash": "0x5cf2795eaa94b74eee3d728955a49d03af9f62e55c6c3ce7c49cf99f94488502",
+      "block": 149699367
+    },
+    {
+      "label": "transfer mai",
+      "hash": "0x83e84a46ad471915a6b52f7120acf63c56f4a82f2f2b984f194285a6175a374f",
+      "block": 149699377
+    },
+    {
+      "label": "transfer ben",
+      "hash": "0x5b1c29b93b90aef51712ac6d9c3ed587e505c70d93f8e6f89300aa433e375622",
+      "block": 149699388
+    },
+    {
+      "label": "transfer chi",
+      "hash": "0xe5cabc92267393f30ece04197cd6b04742a4a35db1c1244d47f43f1496326dc8",
+      "block": 149699398
+    },
+    {
+      "label": "transfer dev",
+      "hash": "0x3d2d15c6d057dd845213bc433f9e74a0715c209f757ce76ac1500520c9559a57",
+      "block": 149699409
+    },
+    {
+      "label": "transfer eli",
+      "hash": "0xed50a2c6bb1973910d4861ec26485de03a35593901150add20c38bbd54d131ed",
+      "block": 149699420
+    },
+    {
+      "label": "transfer fay",
+      "hash": "0x34d2cbcf1de20705ed9957fc86641a08aedefe331702e2fdbf116b59829b1a2f",
+      "block": 149699430
+    },
+    {
+      "label": "transfer gus",
+      "hash": "0xa30bd2837e1a6da66295bdbbfa8e1d117ea0f03d219b8f63455f7f1978ec71c4",
+      "block": 149699448
+    },
+    {
+      "label": "transfer hana",
+      "hash": "0x7ddda5542ee38befd31c204856c7478c7d44d16a0f643bba85201fd7571f15f9",
+      "block": 149699452
+    },
+    {
+      "label": "transfer ivan",
+      "hash": "0x494d900ced571bf388f9eb50169efb01dca2e7ddbb146795a2986aadba0df01b",
+      "block": 149699462
+    },
+    {
+      "label": "transfer flash (after window)",
+      "hash": "0xa04c1c4b062ac995986bae035640fc9d57e3c54305b9c6bc6cb2a8ce975e4550",
+      "block": 149700077
+    },
+    {
+      "label": "publishEpoch",
+      "hash": "0xc6011ee005343d1bc86f23d985c031f90d8f3b25592193c29fb34133b89cbd07",
+      "block": 149700884
+    },
+    {
+      "label": "claim (relayed)",
+      "hash": "0xa68fd6e1c592ffc96f9d5d82ff8cfd6a903a4cc26c820eeeb6930910449d5d9d",
+      "block": 149701196
+    },
+    {
+      "label": "deploy HoldfastTradeModule",
+      "hash": "0xfb1ba494bf457af5e1f1c0ef759463e5ae00710c48c8828f47a833174ec35a98",
+      "block": 149701205
+    },
+    {
+      "label": "module init",
+      "hash": "0xcdc44e09c098959abcb3b52af026b3bdaae32134db450ff340f83181beb21316",
+      "block": 149701221
+    }
+  ]
+}

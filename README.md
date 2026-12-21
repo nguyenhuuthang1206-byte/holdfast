@@ -35,11 +35,11 @@ npm run build     # recompile circuit, new development setup, contracts and site
 | Part | Status |
 |---|---|
 | Circom circuit, Groth16 proofs, Solidity verifier and gate | Real, executed |
-| Chain | **Simulated**: in-process EVM (ethereumjs). No BSC testnet or mainnet deployment |
-| Token, holders, balances | **Synthetic** test data |
-| Relayer | **Simulated** by a second account |
-| Snapshot seed | **Simulated**; on a live chain it should be the hash of a block mined after the window |
-| OpenFour trade module | Written against the published OpenFour interfaces and tested in the local EVM. **Not deployed**, not run inside OpenFour Core |
+| Chain | Tests and the browser demo run in an in-process EVM (ethereumjs). **The same contracts also ran on BSC testnet** (chain 97, see below). No mainnet deployment |
+| Token, holders, balances | **Synthetic** test data (a demo token and ten throwaway wallets, on testnet too) |
+| Relayer | On testnet the claim was sent by the deployer account, a stand-in for a relayer service |
+| Snapshot seed | In the local EVM, simulated. On testnet, the hash of the first block mined after the window closed (computed off-chain, then published with the epoch, not derived by the contract) |
+| OpenFour trade module | Written against the published OpenFour interfaces and tested in the local EVM. **Deployed and initialised on BSC testnet**, bound to the OpenFour testnet Core address from the OpenFour docs, but **not registered in the OpenFour registry and not run through Core** |
 
 Measured in the local EVM: a claim costs about 273,000 execution gas. The circuit has 9,903 constraints and supports 65,536 holders.
 
@@ -69,7 +69,22 @@ The engine only needs `Transfer` events, so a token launched on Four.meme needs 
 - `evaluate` is `view` and never reverts. An unknown token, an uninitialised module or a failing gate returns `allowed = false` with encoded revert data. A gate address without code is refused at `init`.
 - The wallet that did the holding is never the admitted wallet, so the trade does not link back to it.
 
-Tested in the local EVM (10 tests in `test/openfour.test.mjs`). Not tested against OpenFour Core, not registered in the OpenFour registry, no BSC testnet deployment yet.
+Tested in the local EVM (10 tests in `test/openfour.test.mjs`) and deployed on BSC testnet (above). Not run through OpenFour Core and not registered in the OpenFour registry.
+
+## Live on BSC testnet
+
+Ran end to end on BSC testnet (chain 97) with real transactions. Addresses and every transaction hash are in [deployments/bsc-testnet.json](deployments/bsc-testnet.json); reproduce with `node scripts/testnet.mjs <env file with DEPLOYER_PRIVATE_KEY>` (needs a funded testnet key, about 0.05 tBNB).
+
+| Contract | Address |
+|---|---|
+| HoldfastGate | [0x8C3E5C224a373aCC220eebeCCA06434d8C8531Ab](https://testnet.bscscan.com/address/0x8C3E5C224a373aCC220eebeCCA06434d8C8531Ab) |
+| Groth16Verifier | [0x58C2639f392A13B89a5896c403ACfb77ECe79520](https://testnet.bscscan.com/address/0x58C2639f392A13B89a5896c403ACfb77ECe79520) |
+| DemoMeme (test token) | [0xC829888A1A752fd6Ae86f7740208844e784A936D](https://testnet.bscscan.com/address/0xC829888A1A752fd6Ae86f7740208844e784A936D) |
+| HoldfastTradeModule | [0x2db9D407e58dECc20eE4f3a8368A17Fb00889913](https://testnet.bscscan.com/address/0x2db9D407e58dECc20eE4f3a8368A17Fb00889913) |
+
+What happened: ten wallets registered, the window ran for 600 blocks, a 9,000,000-token transfer landed right after it closed, and the snapshot was rebuilt from the on-chain events (8 qualifying leaves; 5 at tier 2 or above). One tier-2 holder claimed to a fresh wallet that was never funded; the claim was relayed by the deployer. Results checked on chain: the fresh wallet is admitted, the holding wallet is not, replaying the same proof reverts with `NullifierSpent`, and the late buyer cannot produce a proof (`NOT_ELIGIBLE`). The trade module then returned: stranger buy denied (`HoldersOnlyWindow`), admitted wallet allowed at 0.40 %, sell allowed at 1.00 %.
+
+Not done: the contract source is not verified on the block explorer, the module is not registered in OpenFour's registry and was not run by Core, and the review delay is 120 seconds here instead of the 3,600 seconds used in the local demo. The test token and holders are synthetic.
 
 ## Privacy model and threats
 
@@ -85,7 +100,7 @@ Full table in [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md).
 
 ## Next milestone
 
-Deploy the gate, verifier and trade module to BSC testnet and exercise the module through OpenFour Core. Derive the seed on-chain from a future block hash, run a relayer, and report real tier sizes for one live Four.meme token before anyone registers.
+Fork the OpenFour testnet proxy set, register the trade module there and trade through Core. Derive the seed on-chain from a future block hash, run a relayer service, verify the sources on the explorer, and report real tier sizes for one live Four.meme token before anyone registers.
 
 ## Built for this hackathon
 
