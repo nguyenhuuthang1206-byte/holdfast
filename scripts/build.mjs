@@ -35,7 +35,7 @@ const template = readFileSync("node_modules/snarkjs/templates/verifier_groth16.s
 const verifier = await snarkjs.zKey.exportSolidityVerifier(f("conviction.zkey"), { groth16: template });
 writeFileSync("contracts/Verifier.sol", verifier);
 
-const names = ["HoldfastGate", "DemoMeme", "Verifier"];
+const names = ["HoldfastGate", "DemoMeme", "Verifier", "OpenFourInterfaces", "HoldfastTradeModule"];
 const input = {
   language: "Solidity",
   sources: Object.fromEntries(names.map((n) => [`${n}.sol`, { content: readFileSync(`contracts/${n}.sol`, "utf8") }])),

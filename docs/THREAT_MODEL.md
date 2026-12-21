@@ -23,6 +23,8 @@
 | Publisher builds a one-person tree to unmask someone | Same rebuild check, plus a minimum set size on-chain | yes |
 | Claim that only one holder could have made | Gate requires at least five holders at that tier | yes |
 | Bad epoch discovered late | Review delay, then publisher revocation | yes |
+| Trade module reverts and blocks every trade | `evaluate` never reverts; a failing gate denies buys, sells stay open | yes |
+| Module pointed at a non-contract gate | Refused at `init` | yes |
 
 ## What it does not stop
 
@@ -30,6 +32,7 @@
 - **Timing and IP.** A claim minutes after the only recent registration, or from a known address, narrows the crowd. Register early, claim later.
 - **Intersection.** Reusing one fresh wallet across many perks and tiers shrinks the set it could belong to. Use one wallet per perk.
 - **Small crowds.** Five is a floor, not strong anonymity. Projects should publish the set sizes and raise the floor.
+- **Trading link.** The admitted wallet buys in public. Its trades are visible and, if it later sends funds to the holding wallet, the link is made by the user, not by the module.
 - **Grinding the seed.** A publisher that picks the seed after seeing balances can favour some holders. Deriving it on-chain is the next milestone.
 
 ## Misuse

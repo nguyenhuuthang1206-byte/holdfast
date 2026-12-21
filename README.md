@@ -25,7 +25,7 @@ Node 20 or newer.
 
 ```
 npm install
-npm test          # 15 tests against the compiled contracts and real proofs
+npm test          # 25 tests against the compiled contracts and real proofs
 npm run serve     # http://127.0.0.1:8765
 npm run build     # recompile circuit, new development setup, contracts and site
 ```
@@ -39,7 +39,7 @@ npm run build     # recompile circuit, new development setup, contracts and site
 | Token, holders, balances | **Synthetic** test data |
 | Relayer | **Simulated** by a second account |
 | Snapshot seed | **Simulated**; on a live chain it should be the hash of a block mined after the window |
-| OpenFour integration | **Not built**; path described below |
+| OpenFour trade module | Written against the published OpenFour interfaces and tested in the local EVM. **Not deployed**, not run inside OpenFour Core |
 
 Measured in the local EVM: a claim costs about 273,000 execution gas. The circuit has 9,903 constraints and supports 65,536 holders.
 
@@ -60,7 +60,16 @@ holding wallet ──register(commitment)──▶ HoldfastGate ◀──publish
 
 ## Fit with Four.meme and OpenFour
 
-The engine only needs `Transfer` events, so a token launched on Four.meme needs no change. An OpenFour launch mechanism can read `admitted(scopeOf(epoch, perk), buyer)` to give an allowlist slot or a fee rebate to proven long-term holders of an earlier token, without ever seeing which wallet held it. This is a design, not an integration that exists today.
+The engine only needs `Transfer` events, so a token launched on Four.meme needs no change.
+
+`contracts/HoldfastTradeModule.sol` is an OpenFour **trade module** (`IOpenFourTradeModule`, `ITagDescriptor`, `IOpenFourModuleSchema`, interfaces copied from [openfour-docs](https://github.com/four-meme-community/openfour-docs), MIT). Params: gate, epoch, perk, holders-only seconds, base fee, holder fee, fee recipient.
+
+- For the first N seconds after creation only wallets admitted by the gate may **buy**; they pay the holder fee. Selling is never gated.
+- After the window everyone trades at the base fee; admitted wallets keep the discount.
+- `evaluate` is `view` and never reverts. An unknown token, an uninitialised module or a failing gate returns `allowed = false` with encoded revert data. A gate address without code is refused at `init`.
+- The wallet that did the holding is never the admitted wallet, so the trade does not link back to it.
+
+Tested in the local EVM (10 tests in `test/openfour.test.mjs`). Not tested against OpenFour Core, not registered in the OpenFour registry, no BSC testnet deployment yet.
 
 ## Privacy model and threats
 
@@ -76,7 +85,7 @@ Full table in [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md).
 
 ## Next milestone
 
-Derive the seed on-chain from a future block hash, run a relayer, deploy to BSC testnet, and report real tier sizes for one live Four.meme token before anyone registers.
+Deploy the gate, verifier and trade module to BSC testnet and exercise the module through OpenFour Core. Derive the seed on-chain from a future block hash, run a relayer, and report real tier sizes for one live Four.meme token before anyone registers.
 
 ## Built for this hackathon
 

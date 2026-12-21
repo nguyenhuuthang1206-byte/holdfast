@@ -9,7 +9,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs && node scripts/bundle.mjs",
-    "test": "node --test test/holdfast.test.mjs",
+    "test": "node --test test/",
     "serve": "node scripts/serve.mjs"
   },
   "keywords": [],
