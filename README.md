@@ -4,7 +4,7 @@
 
 Track: Four.meme, *Private Moves, Public Memes* (BNB Privacy Hackathon).
 
-[Live demo](https://nguyenhuuthang1206-byte.github.io/holdfast/) (runs entirely in your browser) · [2-minute video](https://youtu.be/NcQ0YN_LyJk)
+[Live demo](https://nguyenhuuthang1206-byte.github.io/holdfast/) (runs entirely in your browser) · [3-minute video](https://youtu.be/v6nKdOX79Q4)
 
 ## The problem
 
