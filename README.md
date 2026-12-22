@@ -39,7 +39,7 @@ npm run build     # recompile circuit, new development setup, contracts and site
 | Token, holders, balances | **Synthetic** test data (a demo token and ten throwaway wallets, on testnet too) |
 | Relayer | On testnet the claim was sent by the deployer account, a stand-in for a relayer service |
 | Snapshot seed | In the local EVM, simulated. On testnet, the hash of the first block mined after the window closed (computed off-chain, then published with the epoch, not derived by the contract) |
-| OpenFour trade module | Written against the published OpenFour interfaces and tested in the local EVM. **Deployed and initialised on BSC testnet**, bound to the OpenFour testnet Core address from the OpenFour docs, but **not registered in the OpenFour registry and not run through Core** |
+| OpenFour trade module | Written against the published OpenFour interfaces and tested in the local EVM. **Deployed and initialised on BSC testnet**, and **run through a real OpenFour Core on a local fork of BSC testnet** (three cases, see [docs/OPENFOUR_CORE_CHECK.md](docs/OPENFOUR_CORE_CHECK.md)). Not registered in OpenFour's official registry |
 
 Measured in the local EVM: a claim costs about 273,000 execution gas. The circuit has 9,903 constraints and supports 65,536 holders.
 
@@ -69,7 +69,7 @@ The engine only needs `Transfer` events, so a token launched on Four.meme needs 
 - `evaluate` is `view` and never reverts. An unknown token, an uninitialised module or a failing gate returns `allowed = false` with encoded revert data. A gate address without code is refused at `init`.
 - The wallet that did the holding is never the admitted wallet, so the trade does not link back to it.
 
-Tested in the local EVM (10 tests in `test/openfour.test.mjs`) and deployed on BSC testnet (above). Not run through OpenFour Core and not registered in the OpenFour registry.
+Tested in the local EVM (10 tests in `test/openfour.test.mjs`), deployed on BSC testnet (below), and run through Core on a developer-owned fork of the OpenFour testnet proxy set: an admitted wallet buys inside the holders-only window at 0.40 %, any other wallet is refused by Core, and after the window everyone buys at 1.00 % while the admitted wallet keeps 0.40 %. `node scripts/openfour_core_fork.mjs`, results in [deployments/openfour-core-fork.json](deployments/openfour-core-fork.json). Not registered in the official registry; that step belongs to OpenFour after review.
 
 ## Live on BSC testnet
 
@@ -84,7 +84,7 @@ Ran end to end on BSC testnet (chain 97) with real transactions. Addresses and e
 
 What happened: ten wallets registered, the window ran for 600 blocks, a 9,000,000-token transfer landed right after it closed, and the snapshot was rebuilt from the on-chain events (8 qualifying leaves; 5 at tier 2 or above). One tier-2 holder claimed to a fresh wallet that was never funded; the claim was relayed by the deployer. Results checked on chain: the fresh wallet is admitted, the holding wallet is not, replaying the same proof reverts with `NullifierSpent`, and the late buyer cannot produce a proof (`NOT_ELIGIBLE`). The trade module then returned: stranger buy denied (`HoldersOnlyWindow`), admitted wallet allowed at 0.40 %, sell allowed at 1.00 %.
 
-Not done: the contract source is not verified on the block explorer, the module is not registered in OpenFour's registry and was not run by Core, and the review delay is 120 seconds here instead of the 3,600 seconds used in the local demo. The test token and holders are synthetic.
+Not done: the contract source is not verified on the block explorer, the module is not registered in OpenFour's official registry (it ran in Core only on a local fork), and the review delay is 120 seconds here instead of the 3,600 seconds used in the local demo. The test token and holders are synthetic.
 
 ## Privacy model and threats
 
@@ -100,7 +100,7 @@ Full table in [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md).
 
 ## Next milestone
 
-Fork the OpenFour testnet proxy set, register the trade module there and trade through Core. Derive the seed on-chain from a future block hash, run a relayer service, verify the sources on the explorer, and report real tier sizes for one live Four.meme token before anyone registers.
+Submit the module for OpenFour review so it can be registered on the official registry. Derive the seed on-chain from a future block hash, run a relayer service, verify the sources on the explorer, and report real tier sizes for one live Four.meme token before anyone registers.
 
 ## Built for this hackathon
 

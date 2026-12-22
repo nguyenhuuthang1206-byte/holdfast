@@ -1,0 +1,141 @@
+{
+  "generatedAt": "2026-12-22T02:32:24.095Z",
+  "network": "local hardhat fork of BSC testnet (chainId 97)",
+  "forkBlock": null,
+  "openFourDocsCommit": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
+  "coreOnFork": "0x891Ab43b61E075a6f3c0d003ca054f759aC9bC99",
+  "registryOnFork": "0xD64611a7Ff478504a28Efe6b5aD83dfA0246e092",
+  "gateRead": "0x8C3E5C224a373aCC220eebeCCA06434d8C8531Ab",
+  "admittedWallet": "0x2b9f747946CA0D64e4953b9829115a587E36F5F9",
+  "windowSeconds": 3600,
+  "baseFeeBps": 100,
+  "holderFeeBps": 40,
+  "results": {
+    "case1_admitted_in_window": {
+      "buyer": "0x2b9f747946CA0D64e4953b9829115a587E36F5F9",
+      "result": "ALLOWED",
+      "tx": "0x0377149e5b43f1b1b01676427216d9f2e26e2dcaa6ced3c51a72e0722332cf7a",
+      "status": 1,
+      "curveQuoteWei": "3189072451899",
+      "totalFeeWei": "44647014325",
+      "feeToModuleRecipientWei": "12756289807",
+      "moduleFeeBps": 39
+    },
+    "case2_stranger_in_window": {
+      "buyer": "0x8dC99e65090Ac4c99164E36c68f26545B417566D",
+      "result": "REFUSED",
+      "coreRevert": "CoreErrTradeRejected",
+      "moduleReason": "HoldersOnlyWindow",
+      "estimate": "ok (Tools.estimateBuy does not apply the trade module)"
+    },
+    "case3_stranger_after_window": {
+      "buyer": "0x8dC99e65090Ac4c99164E36c68f26545B417566D",
+      "result": "ALLOWED",
+      "tx": "0x42e0712924abd54fe02b8c05e52f6acfb3d158cca3b77cb51fa0aa3ee3d4bec7",
+      "status": 1,
+      "curveQuoteWei": "3189369428160",
+      "totalFeeWei": "63787388561",
+      "feeToModuleRecipientWei": "31893694281",
+      "moduleFeeBps": 99
+    },
+    "case3b_admitted_after_window": {
+      "buyer": "0x2b9f747946CA0D64e4953b9829115a587E36F5F9",
+      "result": "ALLOWED",
+      "tx": "0xe06280a9a406f229d59e3b1727435b54c0ca621935ec82df691a439755a07795",
+      "status": 1,
+      "curveQuoteWei": "3189963505144",
+      "totalFeeWei": "44659489070",
+      "feeToModuleRecipientWei": "12759854020",
+      "moduleFeeBps": 39
+    }
+  },
+  "allThreeCasesAsExpected": true,
+  "steps": [
+    {
+      "step": "register",
+      "module": "0x55976e343C77dC86f5C0aC5Ee538e9d875926691",
+      "presetId": "1797906727152",
+      "registry": "0xD64611a7Ff478504a28Efe6b5aD83dfA0246e092",
+      "core": "0x891Ab43b61E075a6f3c0d003ca054f759aC9bC99"
+    },
+    {
+      "step": "trade-schema",
+      "params": [
+        "gate",
+        "epoch",
+        "perk",
+        "holderWindowSeconds",
+        "baseFeeBps",
+        "holderFeeBps",
+        "feeRecipient"
+      ]
+    },
+    {
+      "step": "create",
+      "token": "0x88563631ee2D4413A798CC80eC916Ce7a8c30778",
+      "tradeModuleClone": "0xA4Be104b70b1124881C7F16BFa0D988aB28CB72F",
+      "tx": "0x1a54f39f8f4bf32673f2dff6e5aeabfc5a79d1a695cbfa937fd0dce1fabeb64b",
+      "createTimestamp": 1797906708,
+      "windowEndsAt": 1797910308
+    },
+    {
+      "step": "module-state",
+      "gate": "0x8C3E5C224a373aCC220eebeCCA06434d8C8531Ab",
+      "epoch": "1",
+      "holderOnlyUntil": "1797910308",
+      "fourCore": "0x891Ab43b61E075a6f3c0d003ca054f759aC9bC99",
+      "boundToken": "0x88563631ee2D4413A798CC80eC916Ce7a8c30778"
+    },
+    {
+      "step": "case1 admitted wallet, inside window",
+      "buyer": "0x2b9f747946CA0D64e4953b9829115a587E36F5F9",
+      "result": "ALLOWED",
+      "tx": "0x0377149e5b43f1b1b01676427216d9f2e26e2dcaa6ced3c51a72e0722332cf7a",
+      "status": 1,
+      "curveQuoteWei": "3189072451899",
+      "totalFeeWei": "44647014325",
+      "feeToModuleRecipientWei": "12756289807",
+      "moduleFeeBps": 39
+    },
+    {
+      "step": "case2 other wallet, inside window",
+      "buyer": "0x8dC99e65090Ac4c99164E36c68f26545B417566D",
+      "result": "REFUSED",
+      "coreRevert": "CoreErrTradeRejected",
+      "moduleReason": "HoldersOnlyWindow",
+      "estimate": "ok (Tools.estimateBuy does not apply the trade module)"
+    },
+    {
+      "step": "sell inside window (admitted wallet sells half)",
+      "tx": "0xbba312717b85791f039c17bf09d85b02c8b901551dc0a647554c9b4888fb22aa",
+      "status": 1
+    },
+    {
+      "step": "window closed",
+      "blockTimestamp": 1797910374,
+      "holderOnlyUntil": "1797910308"
+    },
+    {
+      "step": "case3 other wallet, after window",
+      "buyer": "0x8dC99e65090Ac4c99164E36c68f26545B417566D",
+      "result": "ALLOWED",
+      "tx": "0x42e0712924abd54fe02b8c05e52f6acfb3d158cca3b77cb51fa0aa3ee3d4bec7",
+      "status": 1,
+      "curveQuoteWei": "3189369428160",
+      "totalFeeWei": "63787388561",
+      "feeToModuleRecipientWei": "31893694281",
+      "moduleFeeBps": 99
+    },
+    {
+      "step": "case3b admitted wallet, after window",
+      "buyer": "0x2b9f747946CA0D64e4953b9829115a587E36F5F9",
+      "result": "ALLOWED",
+      "tx": "0xe06280a9a406f229d59e3b1727435b54c0ca621935ec82df691a439755a07795",
+      "status": 1,
+      "curveQuoteWei": "3189963505144",
+      "totalFeeWei": "44659489070",
+      "feeToModuleRecipientWei": "12759854020",
+      "moduleFeeBps": 39
+    }
+  ]
+}
