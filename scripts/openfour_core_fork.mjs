@@ -91,7 +91,7 @@ const resolve = (d) => {
 };
 const enc = (ps) => (ps.length ? coder.encode([`(${ps.map((p) => p.abiType).join(",")})`], [ps.map(resolve)]) : "0x");
 const createArgs = coder.encode(["tuple(uint256 requestId,uint256 presetId,uint256 validTimestamp,uint256 createFee,uint256 presaleQuote,bool antiSniperEnabled,address partner,tuple(string name,string symbol,string tokenUri,uint256 maxSupply,uint256 saleAmount,uint256 raiseAmount,address quoteAsset,bytes32 tokenSalt,bytes tokenParams,bytes vaultParams,bytes curveParams,bytes tradeParams,bytes migrateParams,bytes customDataParams) initParams)"],
-  [[BigInt(Date.now()), presetId, BigInt(Math.floor(Date.now() / 1000) + 3600), 0n, 0n, false, ZeroAddress,
+  [[BigInt(Date.now()), presetId, BigInt((await provider.getBlock("latest")).timestamp + 3600), 0n, 0n, false, ZeroAddress,
     [form.name, form.symbol, "", parseUnits(form.maxSupply, 18), parseUnits(form.saleAmount, 18), parseUnits(form.raiseAmount, 18), A.wbnb, ZeroHash, ...names.map((n) => enc(schemas[n]))]]]);
 const digest = id("x") && (await import("ethers")).keccak256((await import("ethers")).solidityPacked(["string", "uint256", "address", "bytes32"], ["createOpenFourToken", 97n, deployer.address, (await import("ethers")).keccak256(createArgs)]));
 const signature = await deployer.signMessage((await import("ethers")).getBytes(digest));
