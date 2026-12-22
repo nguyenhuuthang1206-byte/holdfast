@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T02:32:24.095Z",
+  "generatedAt": "2026-12-22T02:33:29.312Z",
   "network": "local hardhat fork of BSC testnet (chainId 97)",
   "forkBlock": null,
   "openFourDocsCommit": "079a45e9c3358c9f357c84f336c7d915c9f0e9fc",
@@ -14,7 +14,7 @@
     "case1_admitted_in_window": {
       "buyer": "0x2b9f747946CA0D64e4953b9829115a587E36F5F9",
       "result": "ALLOWED",
-      "tx": "0x0377149e5b43f1b1b01676427216d9f2e26e2dcaa6ced3c51a72e0722332cf7a",
+      "tx": "0xf96078d5c4e4c58a71aa8c9e17edb13206af4ee1358313328d231bf81011684f",
       "status": 1,
       "curveQuoteWei": "3189072451899",
       "totalFeeWei": "44647014325",
@@ -31,7 +31,7 @@
     "case3_stranger_after_window": {
       "buyer": "0x8dC99e65090Ac4c99164E36c68f26545B417566D",
       "result": "ALLOWED",
-      "tx": "0x42e0712924abd54fe02b8c05e52f6acfb3d158cca3b77cb51fa0aa3ee3d4bec7",
+      "tx": "0x8e1023d547b74d68a19f4a18ef40eea2adf49cbf435c1ae739a08b897d9a8f7d",
       "status": 1,
       "curveQuoteWei": "3189369428160",
       "totalFeeWei": "63787388561",
@@ -41,7 +41,7 @@
     "case3b_admitted_after_window": {
       "buyer": "0x2b9f747946CA0D64e4953b9829115a587E36F5F9",
       "result": "ALLOWED",
-      "tx": "0xe06280a9a406f229d59e3b1727435b54c0ca621935ec82df691a439755a07795",
+      "tx": "0xc2ab8e203ed9e483859bab6b4f83a78b45e2ed66264496b83fe9faa4f746ee1e",
       "status": 1,
       "curveQuoteWei": "3189963505144",
       "totalFeeWei": "44659489070",
@@ -53,8 +53,8 @@
   "steps": [
     {
       "step": "register",
-      "module": "0x55976e343C77dC86f5C0aC5Ee538e9d875926691",
-      "presetId": "1797906727152",
+      "module": "0x74E82E685b9865943160A03179Ec25c92F380DfC",
+      "presetId": "1797906799304",
       "registry": "0xD64611a7Ff478504a28Efe6b5aD83dfA0246e092",
       "core": "0x891Ab43b61E075a6f3c0d003ca054f759aC9bC99"
     },
@@ -72,25 +72,25 @@
     },
     {
       "step": "create",
-      "token": "0x88563631ee2D4413A798CC80eC916Ce7a8c30778",
-      "tradeModuleClone": "0xA4Be104b70b1124881C7F16BFa0D988aB28CB72F",
-      "tx": "0x1a54f39f8f4bf32673f2dff6e5aeabfc5a79d1a695cbfa937fd0dce1fabeb64b",
-      "createTimestamp": 1797906708,
-      "windowEndsAt": 1797910308
+      "token": "0xa9B46F15998e044682dBD76b7CC8cfDCc181cB32",
+      "tradeModuleClone": "0x8d4abd7b3BDde7f7D554608058b46a32c24DE8C8",
+      "tx": "0x28674927cfbf93c0dbdeddd3d0cfecc8248ca9deed575c6c57e3aecfef5236ac",
+      "createTimestamp": 1797910439,
+      "windowEndsAt": 1797914039
     },
     {
       "step": "module-state",
       "gate": "0x8C3E5C224a373aCC220eebeCCA06434d8C8531Ab",
       "epoch": "1",
-      "holderOnlyUntil": "1797910308",
+      "holderOnlyUntil": "1797914039",
       "fourCore": "0x891Ab43b61E075a6f3c0d003ca054f759aC9bC99",
-      "boundToken": "0x88563631ee2D4413A798CC80eC916Ce7a8c30778"
+      "boundToken": "0xa9B46F15998e044682dBD76b7CC8cfDCc181cB32"
     },
     {
       "step": "case1 admitted wallet, inside window",
       "buyer": "0x2b9f747946CA0D64e4953b9829115a587E36F5F9",
       "result": "ALLOWED",
-      "tx": "0x0377149e5b43f1b1b01676427216d9f2e26e2dcaa6ced3c51a72e0722332cf7a",
+      "tx": "0xf96078d5c4e4c58a71aa8c9e17edb13206af4ee1358313328d231bf81011684f",
       "status": 1,
       "curveQuoteWei": "3189072451899",
       "totalFeeWei": "44647014325",
@@ -107,19 +107,19 @@
     },
     {
       "step": "sell inside window (admitted wallet sells half)",
-      "tx": "0xbba312717b85791f039c17bf09d85b02c8b901551dc0a647554c9b4888fb22aa",
+      "tx": "0xfddd34afe8f13daf19c89b499d1a73ba7ed8eded09d8ac76d0e7e38e2f76450d",
       "status": 1
     },
     {
       "step": "window closed",
-      "blockTimestamp": 1797910374,
-      "holderOnlyUntil": "1797910308"
+      "blockTimestamp": 1797914103,
+      "holderOnlyUntil": "1797914039"
     },
     {
       "step": "case3 other wallet, after window",
       "buyer": "0x8dC99e65090Ac4c99164E36c68f26545B417566D",
       "result": "ALLOWED",
-      "tx": "0x42e0712924abd54fe02b8c05e52f6acfb3d158cca3b77cb51fa0aa3ee3d4bec7",
+      "tx": "0x8e1023d547b74d68a19f4a18ef40eea2adf49cbf435c1ae739a08b897d9a8f7d",
       "status": 1,
       "curveQuoteWei": "3189369428160",
       "totalFeeWei": "63787388561",
@@ -130,7 +130,7 @@
       "step": "case3b admitted wallet, after window",
       "buyer": "0x2b9f747946CA0D64e4953b9829115a587E36F5F9",
       "result": "ALLOWED",
-      "tx": "0xe06280a9a406f229d59e3b1727435b54c0ca621935ec82df691a439755a07795",
+      "tx": "0xc2ab8e203ed9e483859bab6b4f83a78b45e2ed66264496b83fe9faa4f746ee1e",
       "status": 1,
       "curveQuoteWei": "3189963505144",
       "totalFeeWei": "44659489070",
